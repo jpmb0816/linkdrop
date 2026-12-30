@@ -1,0 +1,191 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Main"
+ Title="Linkdrop" Width="500" Height="740" MinWidth="420" MinHeight="520" WindowStartupLocation="CenterScreen"
+ FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" Background="{DynamicResource bg}" Foreground="{DynamicResource ink}">
+ <Window.Resources>
+  <FontFamily x:Key="icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+  <Style x:Key="focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+   <Rectangle Margin="-3" RadiusX="11" RadiusY="11" Stroke="{DynamicResource accent}" StrokeThickness="2"/>
+  </ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style TargetType="ToolTip">
+   <Setter Property="Background" Value="{DynamicResource card}"/>
+   <Setter Property="Foreground" Value="{DynamicResource ink}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource line}"/>
+   <Setter Property="MaxWidth" Value="380"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="{DynamicResource chip}"/>
+   <Setter Property="Foreground" Value="{DynamicResource ink}"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Margin" Value="0,0,7,8"/>
+   <Setter Property="Padding" Value="12,8"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource focus}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="b" CornerRadius="8" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value=".82"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".65"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#5746D9"/>
+   <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style x:Key="danger" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="{DynamicResource red}"/>
+  </Style>
+  <Style x:Key="quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource muted}"/>
+   <Setter Property="Margin" Value="0"/>
+   <Setter Property="Padding" Value="8"/>
+  </Style>
+  <!-- One choice in a row: the page tabs and the theme picker. -->
+  <Style x:Key="segment" TargetType="RadioButton">
+   <Setter Property="Foreground" Value="{DynamicResource muted}"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource focus}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="b" CornerRadius="8" Padding="8,9" Background="Transparent">
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <TextBlock Text="{TemplateBinding Tag}" FontFamily="{StaticResource icons}" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ContentPresenter VerticalAlignment="Center"/>
+     </StackPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource ink}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True">
+      <Setter TargetName="b" Property="Background" Value="{DynamicResource chip}"/>
+      <Setter Property="Foreground" Value="{DynamicResource accent}"/>
+     </Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="panel" TargetType="Border">
+   <Setter Property="Background" Value="{DynamicResource card}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource line}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="12"/>
+   <Setter Property="Padding" Value="16"/>
+   <Setter Property="Margin" Value="0,0,0,12"/>
+  </Style>
+  <Style x:Key="title" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="note" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Foreground" Value="{DynamicResource muted}"/><Setter Property="Margin" Value="0,4,0,12"/>
+  </Style>
+  <Style x:Key="step" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+  <!-- Slim overlay scrollbar. It takes no layout width and appears only when needed. -->
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="10"/>
+   <Setter Property="MinWidth" Value="10"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Grid Background="Transparent"><Track x:Name="PART_Track" IsDirectionReversed="True">
+     <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+     <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+     <Track.Thumb><Thumb MinHeight="36"><Thumb.Template><ControlTemplate TargetType="Thumb">
+      <Grid Background="Transparent"><Border x:Name="t" Width="4" HorizontalAlignment="Right" Margin="0,2,2,2" CornerRadius="3" Background="{DynamicResource thumb}"/></Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Width" Value="6"/></Trigger>
+       <Trigger Property="IsDragging" Value="True"><Setter TargetName="t" Property="Width" Value="6"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    </Track></Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollViewer">
+   <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollViewer">
+    <Grid>
+     <ScrollContentPresenter/>
+     <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+      Value="{Binding VerticalOffset,Mode=OneWay,RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Name="Root" Background="{DynamicResource bg}">
+  <DockPanel DockPanel.Dock="Top" Margin="22,20,22,16">
+   <Border Width="42" Height="42" CornerRadius="11" Background="#5746D9" Margin="0,0,13,0">
+    <Grid Width="22" Height="22">
+     <Path Fill="White" Data="M0,9 L22,0 13,22 9,13 Z"/>
+     <Path Fill="#8FF0DC" Data="M9,13 L18,4.5 11,14.5 10,20 Z"/>
+    </Grid>
+   </Border>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Name="Machine" FontSize="18" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+    <StackPanel Orientation="Horizontal">
+     <Ellipse Name="Dot" Width="8" Height="8" Margin="1,2,7,0" VerticalAlignment="Center"/>
+     <TextBlock Name="State" Foreground="{DynamicResource muted}" AutomationProperties.LiveSetting="Polite"/>
+    </StackPanel>
+   </StackPanel>
+  </DockPanel>
+  <Border DockPanel.Dock="Top" Margin="22,0,22,16" Padding="4" CornerRadius="11" Background="{DynamicResource card}" BorderBrush="{DynamicResource line}" BorderThickness="1">
+   <UniformGrid Rows="1">
+    <RadioButton Name="LinksTab" GroupName="page" Style="{StaticResource segment}" Tag="&#xE71B;" Content="Links" Checked="Navigate"/>
+    <RadioButton Name="PhoneTab" GroupName="page" Style="{StaticResource segment}" Tag="&#xE8EA;" Content="Add phone" Checked="Navigate"/>
+    <RadioButton Name="SettingsTab" GroupName="page" Style="{StaticResource segment}" Tag="&#xE713;" Content="Settings" Checked="Navigate"/>
+   </UniformGrid>
+  </Border>
+  <Grid>
+   <ScrollViewer Name="LinksPage" Visibility="Collapsed"><StackPanel Name="Cards" Margin="22,0,22,14"/></ScrollViewer>
+   <StackPanel Name="Empty" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="330" Margin="22,0,22,50">
+    <Border Width="72" Height="72" CornerRadius="36" Background="{DynamicResource chip}" Margin="0,0,0,18">
+     <TextBlock Text="&#xE71B;" FontFamily="{StaticResource icons}" FontSize="28" Foreground="{DynamicResource accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <TextBlock Style="{StaticResource title}" FontSize="19" TextAlignment="Center">No links waiting</TextBlock>
+    <TextBlock Style="{StaticResource note}" TextAlignment="Center" Margin="0,6,0,18">Send a video or page from Linkdrop on your phone, and it will show up here.</TextBlock>
+    <Button Style="{StaticResource primary}" Content="Add a phone" Click="ShowPhone" HorizontalAlignment="Center" Margin="0"/>
+   </StackPanel>
+   <ScrollViewer Name="PhonePage" Visibility="Collapsed"><StackPanel Margin="22,0,22,14">
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <Border Padding="4" CornerRadius="11" Background="{DynamicResource bg}" Margin="0,0,0,14"><UniformGrid Rows="1">
+      <RadioButton Name="AndroidWay" GroupName="way" Style="{StaticResource segment}" Tag="&#xE8EA;" Content="Android app" Checked="ChoosePhone"/>
+      <RadioButton Name="WebWay" GroupName="way" Style="{StaticResource segment}" Tag="&#xE774;" Content="iPhone &amp; others" Checked="ChoosePhone"/>
+     </UniformGrid></Border>
+     <TextBlock Name="PhoneSteps" LineHeight="23"/>
+     <Border Background="White" CornerRadius="10" Padding="4" HorizontalAlignment="Center" Margin="0,10,0,12">
+      <Image Name="QR" Width="220" Height="220" RenderOptions.BitmapScalingMode="NearestNeighbor" AutomationProperties.Name="Private pairing code"/>
+     </Border>
+     <StackPanel Name="WebTools" Visibility="Collapsed" HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,0,0,4">
+      <Button Name="NetworkButton" Click="SwitchNetwork"/>
+      <Button Name="LinkButton" Content="Copy link instead" Click="CopyWebLink" Margin="0,0,0,8"/>
+     </StackPanel>
+     <TextBlock Style="{StaticResource note}" TextAlignment="Center" Margin="0">Keep this private. Anyone with it can send links here.</TextBlock>
+    </StackPanel></Border>
+    <TextBlock Name="Addresses" Style="{StaticResource note}" FontSize="12" TextAlignment="Center" Margin="0,0,0,4"/>
+   </StackPanel></ScrollViewer>
+   <ScrollViewer Name="SettingsPage" Visibility="Collapsed"><StackPanel Margin="22,0,22,14">
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <TextBlock Style="{StaticResource title}">Theme</TextBlock>
+     <TextBlock Style="{StaticResource note}">System follows your Windows setting.</TextBlock>
+     <Border Padding="4" CornerRadius="11" Background="{DynamicResource bg}"><UniformGrid Rows="1">
+      <RadioButton Name="SystemTheme" GroupName="theme" Style="{StaticResource segment}" Tag="&#xE7F4;" Content="System" Checked="ChooseTheme"/>
+      <RadioButton Name="LightTheme" GroupName="theme" Style="{StaticResource segment}" Tag="&#xE706;" Content="Light" Checked="ChooseTheme"/>
+      <RadioButton Name="DarkTheme" GroupName="theme" Style="{StaticResource segment}" Tag="&#xE708;" Content="Dark" Checked="ChooseTheme"/>
+     </UniformGrid></Border>
+    </StackPanel></Border>
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <TextBlock Style="{StaticResource title}">Browser extension</TextBlock>
+     <TextBlock Style="{StaticResource note}">Optional. Opens links in the exact Chrome or Edge window you choose. Paste this private key into the extension once.</TextBlock>
+     <Button Name="KeyButton" Content="Copy browser key" Click="CopyBrowserKey" HorizontalAlignment="Left" Margin="0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <TextBlock Style="{StaticResource title}">Connected phones</TextBlock>
+     <TextBlock Style="{StaticResource note}">Lost a device or shared your code by mistake? Disconnect every phone and browser, then scan a new code on the ones you trust.</TextBlock>
+     <Button Style="{StaticResource danger}" Content="Disconnect all phones" Click="Revoke" HorizontalAlignment="Left" Margin="0"/>
+    </StackPanel></Border>
+    <TextBlock Name="About" Style="{StaticResource note}" FontSize="12" TextAlignment="Center" Margin="0,2,0,0"/>
+   </StackPanel></ScrollViewer>
+  </Grid>
+ </DockPanel>
+</Window>

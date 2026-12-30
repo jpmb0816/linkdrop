@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Linkdrop",
+  "version": "1.0.0",
+  "description": "Open a received link in this browser window.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu/Qx9xLVwYgVb3r5Ztu+rLWI+3I4ZTEHXIZBQxl76YMSYUvPJeGkyExjT+wzp3N18qlJHuEYgtjbqCJqLo4PZsvDu+DctX4Y4uEIaXNw/IitfgdAwJYjRSypwo2aY+HSa3ZUT3CD5MGVGM/l0KVNd+1JqOk5ojFRXiGlZ4Cbtls2ZJ3gkK7Th6pgVIwuRiNXC6qGDESCmWI9fUposYYJ995FLo4S0g0wkKA532FxUGnJ0gbC2F5LCTVOb13KmxQLESg+plhsLwaWky29c0r/03w+4mvLUGflgKrPphIC5LBtl6jEG5zKeQR0vzzux+8xibYYocMtLjkn3TIx1y+T5wIDAQAB",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "icons": {"128": "logo.png"},
+  "action": {"default_popup": "popup.html", "default_title": "Open Linkdrop in this window"}
+}

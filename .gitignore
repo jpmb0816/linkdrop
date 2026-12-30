@@ -1,0 +1,12 @@
+.tools/
+dist/
+bin/
+obj/
+*.user
+*.jks
+*.keystore
+*.pfx
+.idea/
+.vs/
+*.apk
+*.idsig

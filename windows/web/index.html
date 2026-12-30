@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Linkdrop</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+ <img src="/icon.png" alt="" width="40" height="40">
+ <div><h1 id="pc">Linkdrop</h1><p id="state" role="status">Connecting…</p></div>
+</header>
+<main>
+ <section id="pair" hidden>
+  <h2>Connect this device</h2>
+  <p>On your PC, open Linkdrop and go to <b>Add phone</b>. Choose <b>iPhone &amp; others</b>, then scan the code with this device’s camera.</p>
+ </section>
+ <div id="app" hidden>
+  <section>
+   <h2><label for="url">Send a link</label></h2>
+   <textarea id="url" rows="2" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste a web link"></textarea>
+   <p id="problem" role="alert" hidden></p>
+   <div class="row"><button id="paste" type="button">Paste</button><button id="keep" type="button">Save on this device</button></div>
+   <h3 id="modeTitle">On your PC</h3>
+   <div class="segments" role="radiogroup" aria-labelledby="modeTitle">
+    <label><input type="radio" name="mode" value="pending" checked><span>Save for later</span></label>
+    <label><input type="radio" name="mode" value="open"><span>Open now</span></label>
+   </div>
+   <h3><label for="browser">Open in</label></h3>
+   <select id="browser"></select>
+   <p id="browsers" class="note"></p>
+   <button id="send" class="primary" type="button" disabled>Send to PC</button>
+   <p id="result" role="status"></p>
+  </section>
+  <section>
+   <h2>Saved on this device</h2>
+   <p id="none" class="note">Save links here to send them later.</p>
+   <ul id="saved"></ul>
+  </section>
+ </div>
+ <section>
+  <h2 id="themeTitle">Theme</h2>
+  <div class="segments" role="radiogroup" aria-labelledby="themeTitle">
+   <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+   <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+   <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+  </div>
+ </section>
+ <section id="help">
+  <details><summary>How do I share from an iPhone?</summary><p>In any app, tap Share, then Copy Link. Open this page and tap Paste. Bookmark this page to find it quickly.</p></details>
+  <details><summary>Why did my browser show a warning?</summary><p>Your PC protects this page with its own private certificate, so browsers don’t recognize it. Continue only if you scanned the code from your own PC on a network you trust.</p></details>
+  <details><summary>Why can’t I reach my PC?</summary><p>Wake the PC and check that Linkdrop is running. This page comes from your PC, so it can’t open while the PC is off. Use the same Wi-Fi, or connect both devices to Tailscale. If the PC’s address changed, scan the code again.</p></details>
+  <button id="leave" class="quiet" type="button" hidden>Disconnect this device</button>
+ </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
